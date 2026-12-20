@@ -1,24 +1,21 @@
-# My First Tool-Using AI
+# Daily Trends Digest Agent
 
-A Python script where a local AI model (llama3.2 on Ollama) calls one function,
-`get_product_price`, to look up a price in `products.json`.
-The prices are sample data.
+An agent that reads 5 technology news RSS feeds (The Verge, Ars Technica,
+Wired, Hacker News, Engadget), then uses a local AI model (llama3.2 on Ollama) to write a daily
+5-bullet digest with source links and social media post ideas for a brand.
 
 ## How to run
 
-1. Install [Ollama](https://ollama.com)
-2. `ollama pull llama3.2`
-3. `pip install ollama`
-4. `python main.py`
+1. Start Ollama (`ollama serve`)
+2. `python main.py`
+3. The digest prints in the terminal and is saved to `digest.md`
 
-Example question: `What is the price of an Arduino Uno?`
+No extra packages are needed apart from `ollama` (`pip install ollama`).
 
-## The tool-use loop
+## How the agent works
 
-1. **Ask:** the script sends the question and the tool description to the model.
-2. **Request:** the model replies with the function name and arguments. It does not run anything.
-3. **Execute:** the script checks the request and runs `get_product_price`, which reads `products.json`.
-4. **Return:** the result is added to the conversation and sent back.
-5. **Answer:** the model writes a reply using that result.
+1. **Read:** it fetches each of the 5 RSS feeds and takes the top story (title and link).
+2. **Think:** for each story, the model writes a one-sentence summary and a post idea for the brand.
+3. **Write:** the script assembles the 5 bullets with source links into `digest.md`.
 
-If the model does not request a tool, the script prints its direct reply.
+The brand and the feeds can be changed at the top of `main.py`.
